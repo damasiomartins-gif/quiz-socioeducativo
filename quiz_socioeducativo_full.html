@@ -1,0 +1,1567 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Quiz Socioeducativo — Modo Estudo</title>
+<style>
+body{font-family:Inter,Arial,Helvetica,sans-serif; max-width:900px; margin:20px auto; padding:16px;}
+h1{font-size:20px;margin-bottom:8px}
+.card{background:#fff;border-radius:8px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.controls{margin-top:12px}
+.btn{padding:8px 12px;margin-right:8px;border-radius:6px;border:1px solid #ccc;background:#f7f7f7;cursor:pointer}
+.correct{color:green;font-weight:bold}
+.wrong{color:red;font-weight:bold}
+.explanation{margin-top:12px;padding:12px;background:#f3f6ff;border-left:4px solid #3b82f6;border-radius:6px}
+.footer{margin-top:18px;font-size:14px;color:#444}
+.nav{margin-top:12px}
+.nav button{margin-right:6px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Quiz — Modo Estudo (Questões do Módulo 01 CFP SE)</h1>
+<p>Modo Estudo: responda <strong>Certo</strong> ou <strong>Errado</strong> e veja a explicação imediatamente.</p>
+<div id="container"></div>
+<div class="footer">Fonte: Documento enviado pelo usuário. (Questões extraídas do PDF).</div>
+</div>
+<script>
+const questions = 
+[
+  {
+    "n": 1,
+    "q": "A Doutrina da Situação Irregular, anterior ao ECA, concentrava-se no adolescente autor de ato infracional, definindo-o como \"sujeito de direitos\" com garantias processuais plenas.",
+    "ans": "Errado",
+    "exp": "A Doutrina da Situação Irregular (Códigos de Menores) não definia o menor como \"sujeito de direitos\", mas sim como \"objeto de intervenção\", focando no assistencialismo e no controle punitivo, sem garantias processuais plenas."
+  },
+  {
+    "n": 2,
+    "q": "O Estatuto da Criança e do Adolescente (ECA) representa o marco legal da adoção da Doutrina da Proteção Integral no Brasil, alinhando-se à Constituição Federal de 1988 e a convenções internacionais.",
+    "ans": "Certo",
+    "exp": "O ECA (Lei nº"
+  },
+  {
+    "n": 3,
+    "q": "A Doutrina da Proteção Integral estabelece que a responsabilidade pela garantia dos direitos da criança e do adolescente é exclusiva do Estado, cabendo à família e à sociedade um papel secundário.",
+    "ans": "Errado",
+    "exp": "A Proteção Integral define a responsabilidade como compartilhada e solidária entre Família, Sociedade e Estado, atribuindo a todos o dever de assegurar os direitos com absoluta prioridade."
+  },
+  {
+    "n": 4,
+    "q": "As medidas previstas no Código de Menores de 1979 eram de natureza predominantemente jurídica e social, dissociadas de um caráter repressivo ou correcional.",
+    "ans": "Errado",
+    "exp": "O Código de Menores de 1979 possuía um caráter repressivo e correcional , utilizando termos como \"internação\" e \"liberdade assistida\" com uma conotação de intervenção estatal."
+  },
+  {
+    "n": 5,
+    "q": "O SINASE, instituído pela Lei Federal nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 6,
+    "q": "Um dos princípios fundamentais do SINASE é a responsabilização do adolescente, que deve ser entendida como a atribuição de culpa pelo ato infracional cometido.",
+    "ans": "Errado",
+    "exp": "A responsabilização no SINASE está ligada ao reconhecimento e aceitação das consequências do ato, e não apenas à atribuição de culpa, buscando a reeducação e a reparação do dano ."
+  },
+  {
+    "n": 7,
+    "q": "A SEAS, no Estado do Ceará, tem como competência exclusiva a execução das medidas socioeducativas de privação e restrição de liberdade (internação e semiliberdade).",
+    "ans": "Errado",
+    "exp": "A Lei Estadual nº"
+  },
+  {
+    "n": 8,
+    "q": "069/90) introduziu o paradigma da Proteção Integral, que reconhece a criança e o adolescente como sujeitos de direitos e pessoas em peculiar condição de desenvolvimento, seguindo a CF/88 e a Convenção da ONU.",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 8,
+    "q": "O Sistema Estadual de Atendimento Socioeducativo do Ceará é organizado por meio de um sistema de gestão compartilhada com os municípios para todas as medidas socioeducativas.",
+    "ans": "Certo",
+    "exp": "A Lei"
+  },
+  {
+    "n": 9,
+    "q": "As medidas socioeducativas (MSE) possuem natureza jurídica de sanção penal, aplicada em substituição à pena de prisão para adolescentes que praticam crimes.",
+    "ans": "Errado",
+    "exp": "As MSEs possuem natureza pedagógica , visando a responsabilização e a inserção social, e não a substituição da sanção penal, visto que o ECA não trata de crime, mas sim de ato infracional."
+  },
+  {
+    "n": 10,
+    "q": "Um dos eixos estruturantes do SINASE é a garantia do direito à convivência familiar e comunitária, o que implica o fortalecimento dos vínculos e a participação da família na elaboração do PIA.",
+    "ans": "Certo",
+    "exp": "A convivência familiar e comunitária é um dos princípios basilares e eixos de atuação do SINASE, sendo fundamental para o processo socioeducativo do adolescente."
+  },
+  {
+    "n": 11,
+    "q": "O Diagnóstico Polidimensional é um documento de elaboração facultativa pela equipe técnica e serve apenas como subsídio para o Relatório de Desenvolvimento do PIA.",
+    "ans": "Errado",
+    "exp": "O Diagnóstico Polidimensional é uma etapa obrigatória e inicial, essencial para a compreensão integral do adolescente (social, familiar, de saúde, educacional) e para a correta elaboração do Plano Individual de Atendimento (PIA)."
+  },
+  {
+    "n": 12,
+    "q": "594/2012, é composto pelo conjunto de programas, serviços e ações destinados a atender adolescentes a quem foi aplicada medida socioeducativa.",
+    "ans": "Certo",
+    "exp": "Conforme a Lei, o SINASE é o conjunto de programas, serviços e ações na área de assistência social, saúde, educação, entre outros, destinado a adolescentes em cumprimento de MSE e suas famílias."
+  },
+  {
+    "n": 12,
+    "q": "A medida de Prestação de Serviços à Comunidade (PSC) deve ser cumprida em período noturno ou nos finais de semana, de modo a não prejudicar a jornada escolar ou de trabalho do adolescente.",
+    "ans": "Certo",
+    "exp": "O ECA estabelece que a PSC deve ser realizada em locais e horários compatíveis com as atividades escolares ou de trabalho do adolescente."
+  },
+  {
+    "n": 12,
+    "q": "594/2012 teve como um de seus objetivos uniformizar os procedimentos de aplicação e execução das MSEs em todo o território nacional.",
+    "ans": "Certo",
+    "exp": "O SINASE visa estabelecer um padrão nacional de atendimento, garantindo o devido processo legal e a qualidade da execução das medidas em todos os entes federativos."
+  },
+  {
+    "n": 12,
+    "q": "594/2012) e não estava presente na Doutrina da Situação Irregular (Código de 1979).",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 12,
+    "q": "594/2012 (SINASE) estabeleceu o limite máximo de 45 dias para a Internação Provisória e 3 anos para a Internação-sanção.",
+    "ans": "Certo",
+    "exp": "Esses prazos são limites legais inegociáveis previstos no ECA e reforçados pelo SINASE."
+  },
+  {
+    "n": 13,
+    "q": "O SINASE, no Ceará, é coordenado e fiscalizado pela SEAS, que atua de forma isolada do Conselho Estadual dos Direitos da Criança e do Adolescente (CEDCA).",
+    "ans": "Errado",
+    "exp": "O SINASE prevê a articulação intersetorial e a participação de conselhos (como o CEDCA) na sua gestão, monitoramento e controle social, não havendo atuação isolada da SEAS."
+  },
+  {
+    "n": 14,
+    "q": "A Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 15,
+    "q": "A internação deve ser aplicada como medida de última e única alternativa, apenas nos casos de ato infracional cometido com violência ou grave ameaça a pessoa.",
+    "ans": "Errado",
+    "exp": "A internação é a medida mais grave e deve ser aplicada em caráter de excepcionalidade e brevidade , mas não é apenas cabível em casos de violência/grave ameaça. Também é cabível em caso de reiteração em infrações graves ou descumprimento injustificado da LA ou PSC."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 atribui à SEAS a competência para formular, coordenar e executar a política estadual de atendimento socioeducativo, o que abrange a articulação de todas as medidas, incluindo as de meio aberto.",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 16,
+    "q": "040/2016 prevê a atuação em regime de cooperação com os municípios, que são responsáveis pela execução de medidas em meio aberto (PSC e LA).",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 16,
+    "q": "040/2016 define que a SEAS deve orientar suas ações pela centralidade na pessoa do adolescente, respeitando sua singularidade e sua condição de sujeito em desenvolvimento.",
+    "ans": "Certo",
+    "exp": "Este é um dos princípios da política socioeducativa do Ceará, garantindo o respeito à condição peculiar do adolescente."
+  },
+  {
+    "n": 16,
+    "q": "O princípio da intervenção mínima no SINASE exige que a aplicação da medida socioeducativa seja a menos drástica possível, priorizando as de meio aberto.",
+    "ans": "Certo",
+    "exp": "O princípio da mínima intervenção determina a preferência por medidas menos restritivas e mais compatíveis com a liberdade e o desenvolvimento do adolescente."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 prevê que o planejamento e a execução dos programas da SEAS devem ser articulados com a rede de assistência social (SUAS).",
+    "ans": "Certo",
+    "exp": "A articulação intersetorial, especialmente com as áreas de saúde, educação e assistência (SUAS), é um requisito legal para a efetividade da política socioeducativa."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 enfatiza a necessidade de práticas de Justiça Restaurativa na resolução de conflitos internos, sendo estas obrigatórias em todas as unidades de internação.",
+    "ans": "Certo",
+    "exp": "A Lei do Ceará expressamente prevê a implantação e manutenção de práticas restaurativas como componente da política socioeducativa."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 instituiu o Fundo Estadual de Atendimento Socioeducativo (FEASE) para garantir o financiamento e a sustentabilidade da política no Ceará.",
+    "ans": "Certo",
+    "exp": "A Lei de criação da SEAS (16.040/2016) estabeleceu, entre outras medidas, a criação do FEASE para apoio financeiro e gestão da política socioeducativa."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 estabelece que a SEAS deve realizar a gestão dos recursos humanos e materiais das unidades de atendimento, mas a responsabilidade pedagógica é exclusiva da Secretaria de Educação.",
+    "ans": "Errado",
+    "exp": "A SEAS possui a competência pedagógica e administrativa sobre o sistema socioeducativo, devendo articular-se com a Secretaria de Educação para garantir a escolarização."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 prevê a articulação e cooperação com o Sistema de Justiça (MP, Judiciário, Defensoria), sendo essencial o compartilhamento de informações técnicas (respeitado o sigilo) para o acompanhamento da MSE.",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 16,
+    "q": "040/2016 confirmam a vinculação da SEAS à SPS.",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 16,
+    "q": "040/2016 reflete o princípio da especialização da gestão pública na área socioeducativa, separando-a de órgãos de assistência social genérica.",
+    "ans": "Certo",
+    "exp": "A criação de uma Superintendência específica para o Socioeducativo (SEAS) institucionaliza e especializa a gestão, alinhando-se às diretrizes do SINASE, que exige sistemas de gestão especializados."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 (Ceará) define que a política de socioeducação deve priorizar o atendimento em unidades de grande porte, visando a otimização dos recursos financeiros.",
+    "ans": "Errado",
+    "exp": "As diretrizes do SINASE, e por consequência a Lei Estadual, priorizam o atendimento em unidades de pequeno porte , buscando a humanização, o clima institucional adequado e o atendimento individualizado."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 prevê a articulação da SEAS com as universidades estaduais, visando a pesquisa e a formação continuada dos profissionais do sistema.",
+    "ans": "Certo",
+    "exp": "O Módulo e a própria capa da prova (menção à UECE) indicam a relevância da articulação da SEAS com o meio acadêmico para pesquisa e capacitação."
+  },
+  {
+    "n": 16,
+    "q": "040/2016.",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 16,
+    "q": "040/2016 determina que a SEAS deve promover a municipalização progressiva do atendimento, em regime de colaboração, especialmente nas medidas de meio aberto.",
+    "ans": "Certo",
+    "exp": "A municipalização e a colaboração federativa são diretrizes do SINASE, e a Lei do Ceará prevê a atuação cooperativa com os municípios, responsáveis pela execução de LA e PSC."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 e aos princípios da socioeducação.",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 16,
+    "q": "040/2016 teve como um de seus objetivos a especialização da gestão, desvinculando-a da administração direta das secretarias de assistência social genéricas.",
+    "ans": "Certo",
+    "exp": "A SEAS foi instituída como uma Autarquia para ter autonomia administrativa e financeira na execução da política, o que representa a especialização da gestão exigida pelo SINASE."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 atribui à SEAS a competência de aplicar as medidas socioeducativas, cabendo ao Poder Judiciário apenas a fiscalização.",
+    "ans": "Errado",
+    "exp": "A aplicação das medidas socioeducativas é competência exclusiva da Autoridade Judiciária (Juiz da Vara da Infância e Juventude). A SEAS é o órgão de execução e gestão da política."
+  },
+  {
+    "n": 16,
+    "q": "040/2016, ao criar o Fundo Estadual de Atendimento Socioeducativo (FEASE), reforçou a autonomia e a sustentabilidade financeira da política no Ceará.",
+    "ans": "Certo",
+    "exp": "A criação de um Fundo específico é um requisito de gestão para garantir o financiamento das ações de socioeducação, como previsto no módulo."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 prevê a qualificação e a formação continuada dos agentes e servidores da SEAS como diretrizes para a execução da política socioeducativa.",
+    "ans": "Certo",
+    "exp": "A qualificação de recursos humanos é essencial para a qualidade do atendimento socioeducativo, conforme diretriz da Lei Estadual."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 prevê que a SEAS deve atuar em regime de colaboração com os órgãos de segurança pública para a manutenção da ordem e disciplina nas unidades.",
+    "ans": "Certo",
+    "exp": "A articulação com a segurança pública é necessária para a gestão de crises e a segurança institucional, respeitando os direitos humanos."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 prevê que a SEAS deve realizar a gestão descentralizada das unidades, delegando a responsabilidade financeira total aos diretores das unidades.",
+    "ans": "Errado",
+    "exp": "A gestão pode ser descentralizada em nível operacional, mas a responsabilidade financeira e a gestão de pessoal permanecem centralizadas na Superintendência (SEAS), embora com autonomia."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 reforça o princípio de que o adolescente em MSE tem o direito inalienável à escolarização, devendo a SEAS garantir a continuidade dos estudos.",
+    "ans": "Certo",
+    "exp": "A educação é um direito fundamental e um eixo estruturante do SINASE, de responsabilidade da SEAS em articulação com a Secretaria de Educação."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 prevê a necessidade de atuação da SEAS em parceria com a Defensoria Pública do Estado (DPE) para garantir a defesa técnica dos adolescentes.",
+    "ans": "Certo",
+    "exp": "A articulação com a DPE é fundamental para garantir o devido processo legal e o direito à ampla defesa do adolescente."
+  },
+  {
+    "n": 16,
+    "q": "040/2016 atribui à SEAS essa dupla função (formulação e coordenação) da política estadual.",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 16,
+    "q": "040/2016 prevê que o Fundo Estadual de Atendimento Socioeducativo (FEASE) será gerido pela SEAS, sob fiscalização do CEDCA.",
+    "ans": "Certo",
+    "exp": "A gestão financeira (SEAS) deve ser acompanhada pelo controle social (CEDCA) para garantir a correta aplicação dos recursos."
+  },
+  {
+    "n": 17,
+    "q": "A transição da Doutrina da Situação Irregular para a Proteção Integral resultou no fim da intervenção judicial sobre a vida do adolescente, passando a ser de responsabilidade exclusiva dos Conselhos Tutelares.",
+    "ans": "Errado",
+    "exp": "A mudança de Doutrina não encerrou a intervenção judicial , apenas a redefiniu. O Poder Judiciário continua responsável pela aplicação e fiscalização das MSEs, enquanto o Conselho Tutelar atua na garantia de direitos (não MSE)."
+  },
+  {
+    "n": 18,
+    "q": "O SINASE prevê a obrigatoriedade da escolarização e da profissionalização como direitos fundamentais do adolescente em cumprimento de qualquer medida socioeducativa.",
+    "ans": "Certo",
+    "exp": "O acesso à educação e à profissionalização são eixos estruturantes e direitos inalienáveis, devendo ser garantidos em todas as medidas (abertas, restritivas ou privativas de liberdade)."
+  },
+  {
+    "n": 19,
+    "q": "No âmbito do Ceará, a Lei Estadual nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 20,
+    "q": "A medida de Semiliberdade pressupõe a possibilidade de o adolescente realizar atividades externas, como escola e trabalho, sem a necessidade de autorização judicial prévia.",
+    "ans": "Certo",
+    "exp": "A semiliberdade é caracterizada pela restrição de liberdade, mas com a previsão de atividades externas, que visam a progressiva reinserção social do jovem."
+  },
+  {
+    "n": 21,
+    "q": "O Plano Individual de Atendimento (PIA) é um instrumento construído pela equipe técnica, devendo a participação do adolescente e de sua família ser considerada apenas se for relevante para a segurança da unidade.",
+    "ans": "Errado",
+    "exp": "A participação do adolescente e de sua família é um princípio e um direito , sendo o PIA construído de forma conjunta e dialógica , materializando o protagonismo juvenil."
+  },
+  {
+    "n": 22,
+    "q": "Um dos principais avanços do ECA foi a distinção entre criança (até 12 anos incompletos) e adolescente (entre 12 e 18 anos incompletos) no tratamento jurídico e na aplicação de medidas.",
+    "ans": "Certo",
+    "exp": "O ECA estabelece essa distinção etária. Crianças estão sujeitas a medidas de proteção, e adolescentes, a MSEs (com a previsão de jovens até 21 anos em algumas situações)."
+  },
+  {
+    "n": 23,
+    "q": "A Lei Estadual nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 24,
+    "q": "A intersetorialidade, exigida pelo SINASE, refere-se à atuação coordenada e integrada entre os diversos setores (saúde, educação, segurança, assistência) na execução da medida socioeducativa.",
+    "ans": "Certo",
+    "exp": "A intersetorialidade é essencial para o atendimento integral do adolescente e para o sucesso do processo socioeducativo, que transcende a dimensão da segurança ou da punição."
+  },
+  {
+    "n": 25,
+    "q": "O relatório de Desenvolvimento do PIA deve ser elaborado pela equipe técnica ao final da medida, servindo como base para a decisão judicial de desinternação ou progressão da medida.",
+    "ans": "Errado",
+    "exp": "O relatório de Desenvolvimento do PIA é periódico e não apenas final. Ele acompanha a evolução do jovem ao longo da medida e subsidia as decisões judiciais sobre a manutenção, progressão ou extinção da MSE."
+  },
+  {
+    "n": 26,
+    "q": "O Código de Menores (1979) tratava o adolescente em conflito com a lei sob uma perspectiva de \"defesa social\", onde o interesse do Estado se sobrepunha ao interesse individual do menor.",
+    "ans": "Certo",
+    "exp": "A Doutrina da Situação Irregular focava no controle social e na \"situação irregular\" do menor, priorizando a intervenção estatal."
+  },
+  {
+    "n": 27,
+    "q": "A Lei do SINASE prevê que a avaliação do adolescente deve ser de caráter multidisciplinar, mas permite que o juiz dispense o parecer técnico nos casos de reiteração de atos infracionais.",
+    "ans": "Errado",
+    "exp": "A avaliação multidisciplinar é obrigatória e o parecer técnico é essencial. O juiz deve fundamentar sua decisão em todos os elementos, não podendo dispensar a avaliação integral, especialmente em MSEs mais graves."
+  },
+  {
+    "n": 28,
+    "q": "A Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 29,
+    "q": "A Lei de Responsabilidade Educacional, um dos eixos do SINASE, estabelece a punição do educador em caso de evasão escolar do adolescente em cumprimento de MSE.",
+    "ans": "Errado",
+    "exp": "Não existe a figura de \"Lei de Responsabilidade Educacional\" no contexto do SINASE com foco em punição. O foco é na garantia do direito à educação e na responsabilização institucional para evitar a evasão e promover a escolarização."
+  },
+  {
+    "n": 30,
+    "q": "A garantia dos direitos humanos no contexto socioeducativo é um princípio que se limita aos adolescentes e não se estende aos profissionais que atuam nas unidades.",
+    "ans": "Errado",
+    "exp": "Os direitos humanos são universais. O processo socioeducativo deve ser pautado no respeito aos direitos humanos de todos os envolvidos: adolescentes, famílias e profissionais."
+  },
+  {
+    "n": 31,
+    "q": "No processo histórico, o conceito de \"menor\" nos Códigos de Menores (1927 e 1979) carregava uma conotação de carência e abandono, sendo o principal objeto da intervenção estatal.",
+    "ans": "Certo",
+    "exp": "A figura do \"menor\" sob a Doutrina da Situação Irregular era vista como carente, abandonada ou delinquente, necessitando da tutela do Estado."
+  },
+  {
+    "n": 32,
+    "q": "Assegurar que os adolescentes em MSEs participem de projetos culturais e de lazer é um objetivo que cumpre o princípio da educação e não do eixo da integração social .",
+    "ans": "Errado",
+    "exp": "As atividades culturais e de lazer cumprem tanto o eixo da Educação (desenvolvimento de habilidades) quanto o da Integração Social (conquista de espaços na comunidade)."
+  },
+  {
+    "n": 33,
+    "q": "O Diagnóstico Polidimensional deve conter, obrigatoriamente, informações sobre a relação do adolescente com sua família, o histórico escolar e a situação de saúde física e mental.",
+    "ans": "Certo",
+    "exp": "O D. Polidimensional exige uma análise integral (em múltiplas dimensões) do adolescente, abrangendo todos esses aspectos para subsidiar o PIA."
+  },
+  {
+    "n": 34,
+    "q": "O Plano Individual de Atendimento (PIA) deve prever uma data fixa para o fim da medida socioeducativa, não sendo permitido que o juiz antecipe a progressão ou extinção.",
+    "ans": "Errado",
+    "exp": "O PIA não fixa a data de fim. A medida é avaliada periodicamente e pode ser revista a qualquer tempo pela autoridade judiciária, priorizando-se a brevidade e o desenvolvimento do adolescente."
+  },
+  {
+    "n": 35,
+    "q": "A Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 36,
+    "q": "O princípio da legalidade no SINASE exige que nenhuma medida socioeducativa ou restrição de direitos seja aplicada sem expressa previsão no Estatuto da Criança e do Adolescente.",
+    "ans": "Certo",
+    "exp": "O princípio da legalidade assegura que o adolescente só pode ser submetido a medidas e restrições previstas em lei."
+  },
+  {
+    "n": 37,
+    "q": "A criação do SINASE pela Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 38,
+    "q": "A Medida de Internação Provisória (IP) pode ter duração de até 90 dias, sendo aplicável a adolescentes com forte indício de autoria e materialidade do ato infracional.",
+    "ans": "Errado",
+    "exp": "A Internação Provisória (IP) tem o prazo máximo de 45 dias , conforme previsto no ECA, e não 90 dias."
+  },
+  {
+    "n": 39,
+    "q": "A SEAS, no cumprimento de suas atribuições, deve articular-se com órgãos do Sistema de Justiça, mas é vedado o compartilhamento de informações dos adolescentes, devido ao sigilo processual.",
+    "ans": "Errado",
+    "exp": "A Lei"
+  },
+  {
+    "n": 40,
+    "q": "A Doutrina da Proteção Integral, ao considerar o adolescente como sujeito de direitos, exige que ele seja ouvido em todas as fases do processo socioeducativo e na elaboração do seu PIA.",
+    "ans": "Certo",
+    "exp": "O direito à voz e à participação é um pilar da Proteção Integral e do protagonismo juvenil."
+  },
+  {
+    "n": 41,
+    "q": "O caráter pedagógico da medida socioeducativa não se perde ou se enfraquece, mesmo nos casos de internação, pois o foco central é a formação e a ressocialização do jovem.",
+    "ans": "Certo",
+    "exp": "Todas as MSEs, incluindo a internação, possuem caráter preponderantemente pedagógico, focado na responsabilização e na garantia de direitos."
+  },
+  {
+    "n": 42,
+    "q": "A Unidade de Semiliberdade possui a característica de ser aberta, não havendo restrição de liberdade ao adolescente, que apenas precisa pernoitar na unidade.",
+    "ans": "Errado",
+    "exp": "A semiliberdade é uma medida de restrição de liberdade , embora menos grave que a internação. O adolescente permanece vinculado à unidade e deve pernoitar nela."
+  },
+  {
+    "n": 43,
+    "q": "O Plano de Atendimento Socioeducativo Anual (PAS) é um documento de planejamento obrigatório, elaborado por cada unidade socioeducativa, e não pela SEAS em nível estadual. Erado Explicação: O SINASE e a Lei Estadual preveem que a política seja planejada em nível estadual (Plano Estadual) e que cada unidade desenvolva seu próprio Plano de Atividades, articulado ao planejamento maior da SEAS.",
+    "ans": "",
+    "exp": "O SINASE e a Lei Estadual preveem que a política seja planejada em nível estadual (Plano Estadual) e que cada unidade desenvolva seu próprio Plano de Atividades, articulado ao planejamento maior da SEAS."
+  },
+  {
+    "n": 44,
+    "q": "A reiteração no cometimento de outras infrações graves por um adolescente que já cumpre Liberdade Assistida (LA) é uma das hipóteses que autoriza a aplicação da medida de internação.",
+    "ans": "Certo",
+    "exp": "A reiteração de infrações graves é uma das três hipóteses que, conforme o ECA, permite a aplicação da MSE mais grave."
+  },
+  {
+    "n": 45,
+    "q": "A Medida de Advertência, por ser a menos grave, não requer a inclusão do adolescente em programas de acompanhamento ou no Plano Individual de Atendimento.",
+    "ans": "Errado",
+    "exp": "Mesmo sendo a mais leve, a Advertência deve ser acompanhada de encaminhamento a programas de apoio, e o processo de atendimento deve seguir o fluxo, se houver necessidade."
+  },
+  {
+    "n": 46,
+    "q": "O Conselho Estadual dos Direitos da Criança e do Adolescente (CEDCA) é o órgão responsável pelo monitoramento e controle social da política socioeducativa executada pela SEAS.",
+    "ans": "Certo",
+    "exp": "O CEDCA (ou equivalente em cada estado) é o órgão de deliberação e controle que fiscaliza e monitora as políticas públicas de proteção à criança e ao adolescente, incluindo a socioeducação."
+  },
+  {
+    "n": 47,
+    "q": "Os três eixos estruturantes do processo socioeducativo são: Punição, Vigilância e Segurança.",
+    "ans": "Errado",
+    "exp": "Os eixos estruturantes, conforme o SINASE, são: Escolarização, Profissionalização, Convivência Familiar e Comunitária, Saúde e Cultura/Esporte/Lazer . O foco não é na punição ou vigilância, mas na garantia de direitos."
+  },
+  {
+    "n": 48,
+    "q": "A Medida de Liberdade Assistida (LA) implica a fiscalização das atividades do adolescente por um orientador, que deve priorizar a inserção do jovem no mercado de trabalho formal.",
+    "ans": "Errado",
+    "exp": "Embora a profissionalização seja um direito, a LA visa a assistência e o acompanhamento, priorizando a escolarização e o fortalecimento de vínculos , e não primariamente a inserção no mercado formal."
+  },
+  {
+    "n": 49,
+    "q": "O princípio da brevidade e excepcionalidade da medida de internação significa que ela deve durar o mínimo tempo necessário e só ser aplicada quando estritamente indispensável.",
+    "ans": "Certo",
+    "exp": "Este é um princípio fundamental que rege a aplicação e a reavaliação periódica da MSE de internação."
+  },
+  {
+    "n": 50,
+    "q": "No Ceará, a Superintendência do Sistema Estadual de Atendimento Socioeducativo (SEAS) é uma autarquia estadual vinculada à Secretaria da Proteção Social (SPS).",
+    "ans": "Certo",
+    "exp": "A capa do documento da prova anterior e a Lei"
+  },
+  {
+    "n": 51,
+    "q": "A criação da SEAS pela Lei Estadual nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 52,
+    "q": "O SINASE, ao adotar o paradigma da Proteção Integral, rompe com a ideia de que o adolescente é um mero objeto de intervenção estatal, reconhecendo-o como sujeito de direitos.",
+    "ans": "Certo",
+    "exp": "A Doutrina da Proteção Integral, adotada pelo ECA e, consequentemente, pelo SINASE, é baseada no reconhecimento da criança e do adolescente como sujeitos plenos de direitos."
+  },
+  {
+    "n": 53,
+    "q": "De acordo com o Módulo, a atuação do Poder Judiciário no sistema socioeducativo do Ceará limita-se à aplicação da medida, sendo a fiscalização da execução de responsabilidade exclusiva da SEAS.",
+    "ans": "Errado",
+    "exp": "O Poder Judiciário (Vara da Infância e Juventude/Execução de Medidas) é o responsável tanto pela aplicação quanto pela fiscalização e acompanhamento judicial da execução das medidas socioeducativas, em conjunto com a SEAS e o Ministério Público."
+  },
+  {
+    "n": 54,
+    "q": "O histórico da legislação de atendimento ao menor no Brasil mostra que o Código de Menores de 1927 (\"Código Mello Mattos\") já previa a escolarização obrigatória para os adolescentes infratores.",
+    "ans": "Errado",
+    "exp": "O Código de Menores de 1927 e o de 1979 eram pautados na Doutrina da Situação Irregular e no controle, não na garantia de direitos como a escolarização obrigatória, que é um pilar da Proteção Integral (ECA/SINASE)."
+  },
+  {
+    "n": 55,
+    "q": "O Plano Individual de Atendimento (PIA) é um instrumento de avaliação da equipe técnica, e não um acordo formal, sendo sua assinatura pelos pais ou responsáveis opcional.",
+    "ans": "Errado",
+    "exp": "O PIA é um instrumento de planejamento e acordo formal , que deve ser construído e assinado pelo adolescente, seus pais/responsáveis e a equipe técnica, evidenciando o compromisso e a corresponsabilização."
+  },
+  {
+    "n": 56,
+    "q": "O princípio da condição peculiar de pessoa em desenvolvimento, previsto no ECA e aplicado ao SINASE, impõe que as medidas socioeducativas considerem a idade e a maturidade do adolescente.",
+    "ans": "Certo",
+    "exp": "A peculiar condição de desenvolvimento é um princípio que obriga o sistema a adequar a intervenção à fase de crescimento e amadurecimento do jovem."
+  },
+  {
+    "n": 57,
+    "q": "O Módulo 01 destaca que a intersetorialidade, no contexto socioeducativo do Ceará, exige a articulação dos serviços da SEAS com as políticas de Assistência Social (SUAS), Saúde (SUS) e Educação.",
+    "ans": "Certo",
+    "exp": "A intersetorialidade é a atuação coordenada entre os diversos setores e é fundamental para a integralidade do atendimento, conforme previsto no módulo e na Lei do SINASE."
+  },
+  {
+    "n": 58,
+    "q": "A Medida de Liberdade Assistida (LA) é uma medida de meio aberto de caráter pedagógico, que não exige a comprovação de frequência escolar do adolescente.",
+    "ans": "Errado",
+    "exp": "A Liberdade Assistida exige, dentre outras ações, a escolarização obrigatória e o acompanhamento de um orientador. A garantia do direito à educação é um eixo central do SINASE."
+  },
+  {
+    "n": 59,
+    "q": "A Justiça Restaurativa, citada no Módulo, tem como foco principal a punição exemplar do adolescente, como forma de prevenir a reincidência.",
+    "ans": "Errado",
+    "exp": "A Justiça Restaurativa foca na reparação do dano , na responsabilização ativa e na reconciliação , e não na punição exemplar. Seu objetivo é a resolução construtiva do conflito."
+  },
+  {
+    "n": 60,
+    "q": "O Diagnóstico Polidimensional é o ponto de partida para a elaboração do PIA e deve incluir a perspectiva do próprio adolescente sobre suas necessidades e expectativas.",
+    "ans": "Certo",
+    "exp": "A escuta qualificada e a inclusão da perspectiva do adolescente são cruciais para a validade e efetividade do Diagnóstico e do subsequente PIA."
+  },
+  {
+    "n": 61,
+    "q": "A Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 62,
+    "q": "No caso de descumprimento injustificado de medida em meio aberto (LA ou PSC), o juiz deve obrigatoriamente aplicar a internação, devido ao caráter de excepcionalidade desta última.",
+    "ans": "Errado",
+    "exp": "O descumprimento injustificado da LA ou PSC pode levar à internação, mas a decisão não é obrigatória. O juiz deve analisar a situação e buscar a progressão da medida (internação-sanção) de forma fundamentada e em caráter excepcional."
+  },
+  {
+    "n": 63,
+    "q": "O princípio da brevidade da medida socioeducativa de internação implica a reavaliação periódica da sua necessidade pela autoridade judicial, no máximo a cada seis meses.",
+    "ans": "Certo",
+    "exp": "A internação deve ser reavaliada judicialmente a cada seis meses , sendo este um dos mecanismos para garantir a brevidade e a excepcionalidade da medida."
+  },
+  {
+    "n": 64,
+    "q": "O Módulo 01 reconhece que a transição da Doutrina da Situação Irregular para a Proteção Integral representou uma mudança de \"objeto de intervenção\" para \"sujeito de direitos\".",
+    "ans": "Certo",
+    "exp": "Essa frase resume a essência da mudança de paradigma: de um ser tutelado/reprimido (objeto) para um cidadão em desenvolvimento (sujeito)."
+  },
+  {
+    "n": 65,
+    "q": "A atuação da SEAS abrange apenas a execução das medidas de privação de liberdade (internação e semiliberdade), sendo a execução das medidas de meio aberto (PSC e LA) de competência exclusiva dos municípios.",
+    "ans": "Errado",
+    "exp": "A SEAS é responsável por formular, coordenar e executar a política estadual , abrangendo todas as medidas. Embora a execução de PSC e LA seja municipal, a SEAS coordena o sistema estadual."
+  },
+  {
+    "n": 66,
+    "q": "A Convenção da ONU sobre os Direitos da Criança (1989) foi um instrumento internacional que influenciou diretamente a adoção do princípio da prioridade absoluta no Brasil (CF/88 e ECA).",
+    "ans": "Certo",
+    "exp": "A Convenção de 1989 é o principal marco internacional da Doutrina da Proteção Integral e serviu de base para a legislação brasileira subsequente."
+  },
+  {
+    "n": 67,
+    "q": "O processo socioeducativo, conforme o SINASE, é focado na dimensão pedagógica e na proteção, excluindo-se a responsabilização do adolescente pelo ato infracional.",
+    "ans": "Errado",
+    "exp": "O processo socioeducativo é baseado na responsabilização do adolescente, mas esta é entendida sob a ótica pedagógica e da garantia de direitos, e não meramente punitiva."
+  },
+  {
+    "n": 68,
+    "q": "A Lei Estadual nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 69,
+    "q": "A Medida de Semiliberdade, por restringir a liberdade, não permite a participação do adolescente em atividades esportivas e culturais fora da unidade.",
+    "ans": "Errado",
+    "exp": "A Semiliberdade permite e até estimula atividades externas (escola, trabalho, lazer, cultura), sendo a restrição de liberdade limitada, geralmente, ao período noturno e aos finais de semana."
+  },
+  {
+    "n": 70,
+    "q": "O Módulo ressalta que a ausência de um órgão específico como a SEAS, antes de 2016 no Ceará, dificultava a implementação de uma política socioeducativa integrada e especializada.",
+    "ans": "Certo",
+    "exp": "A criação da SEAS visa superar a fragmentação e a falta de especialização na gestão da política, um problema histórico antes da Lei nº"
+  },
+  {
+    "n": 71,
+    "q": "O princípio da Proporcionalidade, no contexto da MSE, exige que a medida aplicada seja compatível com a gravidade do ato infracional e com as necessidades pedagógicas do jovem.",
+    "ans": "Certo",
+    "exp": "A proporcionalidade é um princípio que baliza a escolha e a duração da medida, considerando o binômio ato/adolescente (gravidade e singularidade)."
+  },
+  {
+    "n": 72,
+    "q": "Uma das diretrizes da política socioeducativa do Ceará é o respeito à identidade de gênero e à orientação sexual do adolescente, conforme a legislação federal e os direitos humanos.",
+    "ans": "Certo",
+    "exp": "O respeito à diversidade e a não discriminação são princípios de Direitos Humanos e devem ser observados na política socioeducativa (SEAS)."
+  },
+  {
+    "n": 73,
+    "q": "O Plano Individual de Atendimento (PIA) é de natureza estática, não devendo ser alterado após a sua aprovação, para garantir a estabilidade do acompanhamento.",
+    "ans": "Errado",
+    "exp": "O PIA deve ser dinâmico e flexível , sujeito a revisões periódicas ou sempre que necessário, para se adequar ao desenvolvimento do adolescente."
+  },
+  {
+    "n": 74,
+    "q": "No contexto do SINASE, o termo \"Medida Socioeducativa\" substituiu o termo \"pena\" ou \"sanção penal\", enfatizando o caráter pedagógico da intervenção.",
+    "ans": "Certo",
+    "exp": "A terminologia do ECA/SINASE utiliza \"Medida Socioeducativa\" e \"ato infracional\", em contraposição aos termos do Direito Penal (\"pena\" e \"crime\")."
+  },
+  {
+    "n": 75,
+    "q": "A Doutrina da Situação Irregular, anterior ao ECA, era caracterizada pela atuação discricionária do juiz, que decidia sobre a vida do menor com base no seu \"melhor interesse\" subjetivo.",
+    "ans": "Certo",
+    "exp": "A discricionariedade judicial e a subjetividade na avaliação eram marcas do Código de Menores, que foi superado pela legalidade e objetividade do ECA."
+  },
+  {
+    "n": 76,
+    "q": "O Módulo 01 indica que o Conselho Tutelar tem competência para aplicar e fiscalizar a Medida de Prestação de Serviços à Comunidade (PSC).",
+    "ans": "Errado",
+    "exp": "O Conselho Tutelar não aplica Medidas Socioeducativas (MSEs). A aplicação e fiscalização das MSEs (incluindo a PSC) são de competência da Autoridade Judiciária . O Conselho aplica medidas de proteção."
+  },
+  {
+    "n": 77,
+    "q": "A Medida de Advertência pode ser aplicada apenas em casos de ato infracional com menor potencial ofensivo, sendo expressamente vedada para crimes com violência ou grave ameaça.",
+    "ans": "Certo",
+    "exp": "A Advertência é a medida mais branda e, conforme o ECA, é restrita a atos infracionais \"de menor potencial ofensivo\", não sendo aplicável em casos de violência ou grave ameaça."
+  },
+  {
+    "n": 78,
+    "q": "A família do adolescente em MSE tem o direito de participar de reuniões periódicas com a equipe técnica para discutir o andamento do PIA.",
+    "ans": "Certo",
+    "exp": "A participação e o fortalecimento dos vínculos familiares são eixos do SINASE, e a família tem o direito de ser informada e envolvida no processo de execução da medida."
+  },
+  {
+    "n": 79,
+    "q": "O princípio da incompletude institucional significa que nenhuma instituição, incluindo a SEAS, é autossuficiente, sendo necessária a articulação com a rede.",
+    "ans": "Certo",
+    "exp": "A incompletude institucional reforça a necessidade de intersetorialidade e de atuação em rede (saúde, educação, assistência social, etc.) para o atendimento integral."
+  },
+  {
+    "n": 80,
+    "q": "O objetivo da internação é, primariamente, garantir a segurança pública e a retribuição pelo ato cometido, devido à sua gravidade.",
+    "ans": "Errado",
+    "exp": "O objetivo da internação, assim como de outras MSEs, é primariamente pedagógico , focado na responsabilização e na ressocialização, e não na retribuição ou apenas na segurança pública."
+  },
+  {
+    "n": 81,
+    "q": "O Diagnóstico Polidimensional deve ser realizado apenas pela equipe da unidade de internação, sendo dispensável em medidas de meio aberto.",
+    "ans": "Errado",
+    "exp": "O Diagnóstico Polidimensional é necessário para a elaboração do PIA e a correta aplicação da MSE em todas as suas modalidades (internação, semiliberdade, LA ou PSC)."
+  },
+  {
+    "n": 82,
+    "q": "A Doutrina da Proteção Integral exige que os direitos previstos para adultos na Constituição Federal sejam estendidos integralmente à criança e ao adolescente, sem qualquer adaptação.",
+    "ans": "Errado",
+    "exp": "Embora a Proteção Integral garanta os direitos fundamentais, ela reconhece a condição peculiar de desenvolvimento, exigindo adaptações e prioridade absoluta no atendimento."
+  },
+  {
+    "n": 83,
+    "q": "A Lei Estadual nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 84,
+    "q": "A participação ativa dos adolescentes nos Círculos de Paz, conforme mencionado no Módulo, contribui para a redução da violência institucional e para a ampliação do protagonismo juvenil.",
+    "ans": "Certo",
+    "exp": "As práticas restaurativas (Círculos de Paz) promovem a escuta e a autonomia, impactando positivamente o clima institucional e o protagonismo dos jovens."
+  },
+  {
+    "n": 85,
+    "q": "A Medida de Prestação de Serviços à Comunidade (PSC) deve ter uma jornada máxima de 8 horas semanais e duração máxima de 6 meses.",
+    "ans": "Errado",
+    "exp": "A PSC tem duração máxima de 6 meses , mas a jornada máxima é de 8 horas semanais , cumpridas em dias e horários compatíveis com a rotina escolar/trabalho do jovem."
+  },
+  {
+    "n": 86,
+    "q": "A SEAS é um órgão do Poder Judiciário, pois tem a competência de executar as decisões de aplicação das Medidas Socioeducativas.",
+    "ans": "Errado",
+    "exp": "A SEAS é uma Autarquia Estadual vinculada ao Poder Executivo (Secretaria da Proteção Social - SPS) e tem competência administrativa e de execução da política, não fazendo parte do Poder Judiciário."
+  },
+  {
+    "n": 87,
+    "q": "O princípio da Responsabilização Ativa, citado no Módulo, significa que o adolescente é convidado a reconhecer o dano causado e a buscar formas de reparação.",
+    "ans": "Certo",
+    "exp": "A responsabilização no SINASE é um processo pedagógico que leva o jovem a assumir a autoria do ato e as suas consequências."
+  },
+  {
+    "n": 88,
+    "q": "A Lei do SINASE (12.594/2012) estabelece que o limite máximo de idade para o cumprimento de MSE é 21 anos, desde que o ato infracional tenha sido cometido antes dos 18 anos.",
+    "ans": "Certo",
+    "exp": "O ECA e o SINASE preveem que a medida deve ser extinta, no máximo, aos 21 anos de idade, mesmo que o adolescente esteja cumprindo a medida."
+  },
+  {
+    "n": 89,
+    "q": "O Relatório de Desenvolvimento do PIA deve ser elaborado pela equipe técnica e serve como o único fator de decisão para o juiz na progressão ou extinção da MSE.",
+    "ans": "Errado",
+    "exp": "O Relatório é um importante subsídio para a decisão judicial, mas o juiz deve considerar todos os elementos do processo, incluindo o parecer do Ministério Público e da Defensoria Pública."
+  },
+  {
+    "n": 90,
+    "q": "O Sistema Nacional de Atendimento Socioeducativo (SINASE) exige que todas as unidades de internação possuam um Projeto Político-Pedagógico (PPP) específico e atualizado.",
+    "ans": "Certo",
+    "exp": "O PPP é o documento fundamental que orienta a prática pedagógica e a gestão da unidade, sendo obrigatório para o seu funcionamento."
+  },
+  {
+    "n": 91,
+    "q": "A Doutrina da Situação Irregular tinha como principal instrumento a \"roda dos expostos\", que visava a proteção sigilosa da identidade dos menores abandonados.",
+    "ans": "Errado",
+    "exp": "A \"roda dos expostos\" é um elemento histórico anterior e não é o principal instrumento da Doutrina da Situação Irregular (Códigos de Menores)."
+  },
+  {
+    "n": 92,
+    "q": "A prioridade absoluta na garantia dos direitos, conforme a CF/88 e o ECA, implica que os recursos orçamentários devem ser preferencialmente alocados para a área da infância e juventude.",
+    "ans": "Certo",
+    "exp": "A prioridade absoluta é de natureza política, administrativa e orçamentária, exigindo a alocação preferencial de recursos."
+  },
+  {
+    "n": 93,
+    "q": "O Módulo 01 sublinha que o êxito da política socioeducativa está diretamente ligado à capacidade da SEAS de articular o sistema com a rede de proteção social dos municípios.",
+    "ans": "Certo",
+    "exp": "A articulação em rede é vital, pois a reinserção social e a continuidade do atendimento dependem dos equipamentos sociais disponíveis na comunidade de origem do adolescente."
+  },
+  {
+    "n": 94,
+    "q": "A Medida de Internação Provisória (IP) só é cabível para adolescentes com mais de 16 anos, em razão da gravidade da medida.",
+    "ans": "Errado",
+    "exp": "A Internação Provisória (IP) pode ser aplicada a qualquer adolescente (12 a 18 anos) com fortes indícios de autoria e materialidade de ato infracional, desde que estejam presentes os requisitos do ECA. Não há restrição de idade mínima de 16 anos."
+  },
+  {
+    "n": 95,
+    "q": "Um dos eixos de atuação da SEAS é promover a cultura de paz e a não violência, incentivando a utilização de métodos como a Mediação e a Justiça Restaurativa.",
+    "ans": "Certo",
+    "exp": "A promoção da cultura de paz está alinhada às diretrizes da Lei Estadual nº"
+  },
+  {
+    "n": 96,
+    "q": "A Lei de Criação da SEAS no Ceará (16.040/2016) é anterior à Lei Federal do SINASE (12.594/2012), indicando que o Ceará já possuía uma política especializada antes da diretriz nacional",
+    "ans": "Errado",
+    "exp": "A Lei do SINASE (2012) é anterior à Lei Estadual da SEAS (2016), sendo esta uma adequação do Estado do Ceará às diretrizes nacionais."
+  },
+  {
+    "n": 97,
+    "q": "A participação da família no processo socioeducativo é um direito do adolescente e, também, um dever da SEAS garantir os meios para esse envolvimento.",
+    "ans": "Certo",
+    "exp": "O fortalecimento da convivência familiar é um direito fundamental do adolescente e uma obrigação institucional da SEAS."
+  },
+  {
+    "n": 98,
+    "q": "O Módulo reforça que, na execução da MSE, os programas de saúde mental devem ser considerados prioritários, visando o atendimento integral do jovem.",
+    "ans": "Certo",
+    "exp": "O atendimento integral abrange a saúde (física e mental), sendo esta uma área essencial para a superação das vulnerabilidades e o sucesso do processo."
+  },
+  {
+    "n": 99,
+    "q": "A Medida de Internação não pode ultrapassar o período máximo de 3 anos, devendo a liberação ser compulsória ao atingir este limite.",
+    "ans": "Certo",
+    "exp": "A duração máxima da internação é de 3 anos , e a liberação é compulsória, conforme o ECA, devendo o adolescente ser colocado em outra medida (LA ou PSC) ou liberado."
+  },
+  {
+    "n": 100,
+    "q": "O Módulo 01 conclui que a efetividade da socioeducação depende da capacidade do sistema em garantir os direitos e não apenas da aplicação da medida judicial.",
+    "ans": "Certo",
+    "exp": "A conclusão central do módulo é que a MSE só alcança seu objetivo pedagógico quando se torna uma oportunidade de garantia de direitos e reinserção social."
+  },
+  {
+    "n": 101,
+    "q": "O Estatuto da Criança e do Adolescente (ECA) estabelece a excepcionalidade da intervenção judicial e a preferência por medidas que visem o fortalecimento dos vínculos familiares e comunitários do adolescente.",
+    "ans": "Certo",
+    "exp": "Um dos pilares do ECA é o princípio da mínima intervenção, que exige a preferência por medidas que mantenham o adolescente no seu meio social e familiar."
+  },
+  {
+    "n": 102,
+    "q": "O caráter pedagógico da medida socioeducativa impede que a execução da medida considere a gravidade do ato infracional, pois o foco deve ser apenas a formação e a ressocialização.",
+    "ans": "Errado",
+    "exp": "O princípio da proporcionalidade exige que a medida socioeducativa considere tanto a capacidade de desenvolvimento e as necessidades do adolescente quanto a gravidade do ato infracional cometido."
+  },
+  {
+    "n": 103,
+    "q": "A criação da SEAS pela Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 104,
+    "q": "A etapa de elaboração do Plano Individual de Atendimento (PIA) é iniciada após o cumprimento de metade da medida socioeducativa, para que se tenha dados suficientes sobre o adolescente.",
+    "ans": "Errado",
+    "exp": "A elaboração do PIA é uma das primeiras etapas, iniciando-se imediatamente após a aplicação da medida e o Diagnóstico Polidimensional, devendo ser concluída em prazo breve."
+  },
+  {
+    "n": 105,
+    "q": "O uso das práticas de Justiça Restaurativa, como os Círculos de Paz, conforme defendido no Módulo, contribui para que o adolescente desenvolva a responsabilização ativa pelo dano.",
+    "ans": "Certo",
+    "exp": "A Justiça Restaurativa foca na responsabilização ativa, que é o reconhecimento do impacto do ato e a busca pela reparação, em contraste com a responsabilização passiva (punição)."
+  },
+  {
+    "n": 106,
+    "q": "O Código de Menores de 1979 já previa o princípio da municipalização do atendimento, transferindo a responsabilidade de execução das medidas de meio aberto para os municípios.",
+    "ans": "Errado",
+    "exp": "A municipalização da execução das medidas em meio aberto é uma diretriz do SINASE (Lei"
+  },
+  {
+    "n": 107,
+    "q": "A Medida de Prestação de Serviços à Comunidade (PSC) deve ter sua natureza e horários definidos em articulação com o município e a entidade onde será cumprida, respeitando o limite semanal.",
+    "ans": "Certo",
+    "exp": "A execução da PSC requer a parceria com os municípios e entidades que recebam o adolescente, garantindo a compatibilidade de horários com sua rotina de estudos."
+  },
+  {
+    "n": 108,
+    "q": "A Lei Estadual nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 109,
+    "q": "Um dos eixos estruturantes do SINASE é a garantia da convivência familiar e comunitária, que deve ser priorizada mesmo nos casos de cumprimento de medida de internação.",
+    "ans": "Certo",
+    "exp": "A manutenção e o fortalecimento dos vínculos familiares e comunitários são inalienáveis e devem ser estimulados em todas as modalidades de medida."
+  },
+  {
+    "n": 110,
+    "q": "O princípio da brevidade da internação está diretamente ligado ao direito de o adolescente ter sua situação reavaliada judicialmente em intervalos não superiores a seis meses.",
+    "ans": "Certo",
+    "exp": "A reavaliação semestral obrigatória é o mecanismo legal para garantir que a medida mais grave dure o menor tempo possível (brevidade)."
+  },
+  {
+    "n": 111,
+    "q": "O Diagnóstico Polidimensional deve ser realizado pela Autoridade Judiciária e homologado pela equipe técnica da SEAS, antes da aplicação da medida.",
+    "ans": "Errado",
+    "exp": "O Diagnóstico Polidimensional é elaborado pela equipe técnica da instituição (SEAS ou parceiras) e subsidia a decisão judicial, e não o contrário."
+  },
+  {
+    "n": 112,
+    "q": "O SINASE, alinhado à Doutrina da Proteção Integral, exige que o atendimento socioeducativo seja pautado na garantia de direitos e no respeito à dignidade da pessoa humana.",
+    "ans": "Certo",
+    "exp": "Estes são os princípios fundamentais que regem todo o Sistema Nacional e Estadual de Atendimento Socioeducativo."
+  },
+  {
+    "n": 113,
+    "q": "A Liberdade Assistida (LA) deve ser aplicada pelo prazo mínimo de seis meses, sendo a liberação facultativa à autoridade judicial após este período.",
+    "ans": "Errado",
+    "exp": "O prazo mínimo da LA é de seis meses , mas a autoridade judicial pode, a qualquer tempo, decidir pela sua extinção, prorrogação ou substituição, mediante relatório técnico."
+  },
+  {
+    "n": 114,
+    "q": "A Lei Estadual nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 115,
+    "q": "A Doutrina da Situação Irregular considerava o \"menor\" em uma situação de abandono, desvio ou carência, tornando-o objeto da tutela e da intervenção estatal.",
+    "ans": "Certo",
+    "exp": "Esta é a definição da abordagem tutelar e discricionária dos Códigos de Menores (1927 e 1979)."
+  },
+  {
+    "n": 116,
+    "q": "O princípio da intersetorialidade exige que o Judiciário, o Ministério Público e a Defensoria Pública atuem de forma coordenada para garantir a execução das MSEs.",
+    "ans": "Errado",
+    "exp": "Intersetorialidade refere-se à atuação integrada entre os setores de políticas públicas (Saúde, Educação, Assistência Social, Cultura), e não primariamente aos órgãos do Sistema de Justiça."
+  },
+  {
+    "n": 117,
+    "q": "Na Medida de Semiliberdade, o adolescente tem a obrigação de retornar à unidade ao final de suas atividades externas, configurando uma restrição de liberdade.",
+    "ans": "Certo",
+    "exp": "A Semiliberdade é caracterizada pelo retorno obrigatório à unidade para pernoite e atividades internas, sendo uma medida restritiva, mas não privativa de liberdade."
+  },
+  {
+    "n": 118,
+    "q": "A Superintendência do Sistema Estadual de Atendimento Socioeducativo (SEAS) é uma autarquia, o que lhe confere personalidade jurídica própria, patrimônio e autonomia administrativa.",
+    "ans": "Certo",
+    "exp": "A natureza jurídica de Autarquia da SEAS é destacada no Módulo, evidenciando sua capacidade de gestão especializada."
+  },
+  {
+    "n": 119,
+    "q": "O ECA e o SINASE tratam o adolescente como protagonista, o que significa que ele tem o poder de decidir sobre o cumprimento de sua medida socioeducativa, independentemente da decisão judicial.",
+    "ans": "Errado",
+    "exp": "Ser protagonista significa ser ouvido, ter seus direitos respeitados e participar da construção do PIA. Não significa ter o poder de decisão final sobre a execução judicial da medida."
+  },
+  {
+    "n": 120,
+    "q": "O período máximo de cumprimento da medida de internação não pode ultrapassar três anos, sendo vedada sua prorrogação após esse limite.",
+    "ans": "Certo",
+    "exp": "O ECA estabelece o limite máximo de três anos para a internação, o que reforça o princípio da brevidade."
+  },
+  {
+    "n": 121,
+    "q": "A Justiça Restaurativa busca envolver a vítima, o ofensor e a comunidade no processo de resolução do conflito, focando na reparação e na reconstrução de relações.",
+    "ans": "Certo",
+    "exp": "O Módulo enfatiza o caráter de diálogo e reparação da JR, que envolve as partes diretamente afetadas pelo ato infracional."
+  },
+  {
+    "n": 122,
+    "q": "Criança e adolescente são juridicamente sinônimos no âmbito do ECA e do SINASE, sendo ambos passíveis de aplicação de medidas socioeducativas.",
+    "ans": "Errado",
+    "exp": "O ECA distingue Criança (até 12 anos incompletos – sujeita a medidas de proteção) de Adolescente (entre 12 e 18 anos incompletos – sujeito a MSE)."
+  },
+  {
+    "n": 123,
+    "q": "O principal objetivo do SINASE é promover a reinserção social do adolescente por meio da garantia de direitos e da responsabilização pedagógica.",
+    "ans": "Certo",
+    "exp": "Reinserção social, garantia de direitos e responsabilização pedagógica são os pilares da atuação do SINASE."
+  },
+  {
+    "n": 124,
+    "q": "O Plano Individual de Atendimento (PIA) é um documento que deve ser revisado anualmente, não havendo necessidade de revisão em períodos menores, mesmo em caso de mudança de medida.",
+    "ans": "Errado",
+    "exp": "O PIA deve ser revisto, no mínimo, a cada seis meses ou sempre que houver mudança na situação do adolescente, como progressão ou regressão da medida."
+  },
+  {
+    "n": 125,
+    "q": "A gestão da SEAS deve ser pautada na transparência e no controle social, cabendo ao Conselho Estadual dos Direitos da Criança e do Adolescente (CEDCA) exercer essa função.",
+    "ans": "Certo",
+    "exp": "O controle social exercido por Conselhos é um componente essencial da governança pública, garantindo a fiscalização da política."
+  },
+  {
+    "n": 126,
+    "q": "O princípio da prioridade absoluta , previsto na CF/88 e no ECA, impõe ao Estado, à família e à sociedade o dever de colocar os interesses da criança e do adolescente em primeiro lugar.",
+    "ans": "Certo",
+    "exp": "A prioridade absoluta é o fundamento legal que rege a Proteção Integral e as políticas públicas voltadas a esse público."
+  },
+  {
+    "n": 127,
+    "q": "As medidas socioeducativas possuem natureza mista: pedagógica e punitiva, sendo a punição o elemento preponderante nos casos de atos infracionais graves.",
+    "ans": "Errado",
+    "exp": "A natureza das MSEs é preponderantemente pedagógica . O caráter punitivo (sanção) é apenas uma das dimensões da responsabilização, mas o foco é a formação e a ressocialização."
+  },
+  {
+    "n": 128,
+    "q": "A Medida de Liberdade Assistida (LA) tem seu prazo máximo fixado em 18 meses, sendo automaticamente extinta após esse período.",
+    "ans": "Errado",
+    "exp": "A LA não tem prazo máximo fixado. O ECA apenas estabelece o prazo mínimo de seis meses, sendo sua duração determinada pela Autoridade Judiciária, conforme o caso."
+  },
+  {
+    "n": 129,
+    "q": "A Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 130,
+    "q": "O SINASE garante ao adolescente em cumprimento de MSE o direito à convivência com familiares, independentemente da gravidade do ato infracional cometido.",
+    "ans": "Certo",
+    "exp": "A convivência familiar é um direito fundamental que só pode ser restringido por decisão judicial fundamentada, mas a regra é a sua garantia."
+  },
+  {
+    "n": 131,
+    "q": "O prazo máximo de duração da Internação Provisória (IP) é de 45 dias, sendo admitida sua prorrogação por igual período em casos excepcionais e devidamente justificados.",
+    "ans": "Errado",
+    "exp": "O prazo máximo da IP é de 45 dias e este prazo é improrrogável , sob pena de relaxamento da medida."
+  },
+  {
+    "n": 132,
+    "q": "A Justiça Restaurativa, ao focar na reparação do dano, pressupõe que o reconhecimento do sofrimento da vítima é um passo crucial para a mudança de comportamento do ofensor.",
+    "ans": "Certo",
+    "exp": "A abordagem restaurativa busca o reconhecimento do impacto do ato na vida da vítima e da comunidade."
+  },
+  {
+    "n": 133,
+    "q": "A intersetorialidade no SINASE implica que o profissional da SEAS deve se especializar em todas as áreas (saúde, educação, assistência) para atuar de forma autônoma",
+    "ans": "Errado",
+    "exp": "A intersetorialidade exige a articulação e cooperação entre profissionais e instituições diferentes , e não a superespecialização de um único profissional em todas as áreas."
+  },
+  {
+    "n": 134,
+    "q": "O Conselho Tutelar é responsável por aplicar as Medidas Socioeducativas de Prestação de Serviços à Comunidade (PSC) e Liberdade Assistida (LA), em razão de serem medidas de meio aberto.",
+    "ans": "Errado",
+    "exp": "A aplicação de todas as Medidas Socioeducativas é competência exclusiva do Poder Judiciário . O Conselho Tutelar aplica apenas Medidas de Proteção."
+  },
+  {
+    "n": 135,
+    "q": "A medida de internação pode ser aplicada ao adolescente que reitera no cometimento de outras infrações graves, mesmo que não tenham sido praticadas com violência ou grave ameaça a pessoa.",
+    "ans": "Certo",
+    "exp": "A reiteração em infrações graves é uma das três hipóteses legais que autorizam a aplicação da internação."
+  },
+  {
+    "n": 136,
+    "q": "O Estatuto da Criança e do Adolescente (ECA) é considerado uma lei derivada da Constituição Federal de 1988, que estabeleceu o princípio da Proteção Integral.",
+    "ans": "Certo",
+    "exp": "O ECA (1990) regulamentou o artigo 227 da CF/88, sendo o principal instrumento da Doutrina da Proteção Integral no país."
+  },
+  {
+    "n": 137,
+    "q": "A Medida de Semiliberdade, por não ser privativa de liberdade, permite que o adolescente viaje para outras cidades ou estados nos finais de semana, mediante apenas comunicação à unidade.",
+    "ans": "Errado",
+    "exp": "A Semiliberdade é restritiva de liberdade, e o adolescente permanece sob a custódia da unidade, necessitando de autorização judicial para grandes deslocamentos ou viagens."
+  },
+  {
+    "n": 138,
+    "q": "O planejamento da política socioeducativa no Ceará, a cargo da SEAS, deve prever mecanismos de monitoramento e avaliação contínua dos programas e das unidades.",
+    "ans": "Certo",
+    "exp": "O monitoramento e a avaliação são essenciais para o aprimoramento e o controle de qualidade da execução da política, conforme o SINASE."
+  },
+  {
+    "n": 139,
+    "q": "A Medida de Advertência consiste em uma repreensão oral que deve ser reduzida a termo, sendo aplicada em ato infracional de menor potencial ofensivo.",
+    "ans": "Certo",
+    "exp": "A Advertência é a medida mais simples, mas exige formalização (\"reduzida a termo\") e é restrita a atos de menor gravidade."
+  },
+  {
+    "n": 140,
+    "q": "O princípio da incompletude institucional no SINASE reforça a necessidade de as unidades socioeducativas se articularem com a rede externa de serviços para o atendimento integral do adolescente.",
+    "ans": "Certo",
+    "exp": "A incompletude significa que a unidade não pode ser autossuficiente, necessitando da rede de proteção e serviços (Saúde, Educação, Assistência)."
+  },
+  {
+    "n": 141,
+    "q": "O Diagnóstico Polidimensional deve ser elaborado por uma equipe multidisciplinar , que integre, no mínimo, profissionais das áreas de serviço social e psicologia.",
+    "ans": "Certo",
+    "exp": "A avaliação integral do adolescente exige a visão de diferentes áreas do conhecimento para a correta compreensão de sua realidade (social, familiar, de saúde, educacional)."
+  },
+  {
+    "n": 142,
+    "q": "A Lei Federal do SINASE (12.594/2012) veda a articulação do sistema socioeducativo com os órgãos de segurança pública (polícia), a fim de proteger o caráter pedagógico da medida.",
+    "ans": "Errado",
+    "exp": "A articulação intersetorial não exclui os órgãos de Segurança Pública (polícia e guarda municipal), que têm papel importante na garantia da segurança das unidades e nas ações de prevenção."
+  },
+  {
+    "n": 143,
+    "q": "O Módulo 01 enfatiza o protagonismo juvenil como uma diretriz pedagógica que busca o envolvimento ativo e a participação do adolescente nas decisões sobre seu projeto de vida.",
+    "ans": "Certo",
+    "exp": "O protagonismo juvenil é o reconhecimento da capacidade do adolescente de influenciar e participar de decisões que afetam sua própria vida."
+  },
+  {
+    "n": 144,
+    "q": "As medidas protetivas e as medidas socioeducativas, embora distintas em sua natureza, são aplicadas pela Autoridade Judiciária, indistintamente, a crianças e adolescentes.",
+    "ans": "Errado",
+    "exp": "As Medidas Protetivas são aplicadas à Criança (e a adolescentes em situações de risco), e as Medidas Socioeducativas são aplicadas ao Adolescente autor de ato infracional."
+  },
+  {
+    "n": 145,
+    "q": "A progressão, regressão ou extinção da medida socioeducativa, inclusive a de internação, é de competência exclusiva do Juiz da execução, que deve ser provocado pelos relatórios técnicos.",
+    "ans": "Certo",
+    "exp": "Cabe ao Juiz da Execução a decisão final sobre a movimentação ou o término da MSE, após oitiva do Ministério Público, da Defensoria e análise dos relatórios."
+  },
+  {
+    "n": 146,
+    "q": "O Código de Menores de 1979 permitia a internação de adolescentes apenas pela sua \"situação irregular\", sem a necessidade de comprovação de ato infracional.",
+    "ans": "Certo",
+    "exp": "A Doutrina da Situação Irregular permitia a intervenção estatal baseada em critérios amplos como abandono, desvio ou periculosidade presumida, e não apenas pelo ato infracional."
+  },
+  {
+    "n": 147,
+    "q": "A SEAS deve manter sigilo absoluto sobre os dados de todos os adolescentes em cumprimento de MSE, sendo vedada a comunicação com escolas ou hospitais da rede.",
+    "ans": "Errado",
+    "exp": "O sigilo processual é importante, mas a SEAS deve articular-se e compartilhar informações essenciais (respeitado o sigilo legal) com os serviços da rede (Educação, Saúde) para garantir o atendimento integral."
+  },
+  {
+    "n": 148,
+    "q": "O Plano Individual de Atendimento (PIA) deve conter metas de escolarização e profissionalização, bem como o compromisso do adolescente e de sua família com o plano.",
+    "ans": "Certo",
+    "exp": "O PIA é um instrumento de planejamento que deve abordar os eixos do SINASE, com metas e a corresponsabilização das partes."
+  },
+  {
+    "n": 149,
+    "q": "A Medida de Prestação de Serviços à Comunidade (PSC) deve ser cumprida de forma a não prejudicar a frequência à escola ou a jornada de trabalho formal do adolescente.",
+    "ans": "Certo",
+    "exp": "A compatibilidade de horários é uma exigência legal para garantir que a MSE não comprometa os direitos fundamentais do adolescente, como a educação e o trabalho."
+  },
+  {
+    "n": 150,
+    "q": "O Sistema Socioeducativo no Ceará, organizado pela SEAS, deve ter como foco principal a garantia dos direitos do adolescente, antes e durante o cumprimento da medida.",
+    "ans": "Certo",
+    "exp": "A garantia de direitos é o princípio fundamental da Proteção Integral e o foco central da atuação do sistema socioeducativo."
+  },
+  {
+    "n": 151,
+    "q": "A intersetorialidade, no contexto da política socioeducativa da SEAS, exige que o atendimento do adolescente seja realizado de forma isolada do sistema de saúde (SUS), em razão do sigilo médico.",
+    "ans": "Errado",
+    "exp": "A intersetorialidade exige a articulação e integração com o SUS para garantir o direito à saúde integral (física e mental), sendo o sigilo um limite, mas não um impedimento para a cooperação."
+  },
+  {
+    "n": 152,
+    "q": "A Doutrina da Proteção Integral garante que o adolescente, mesmo em cumprimento de medida de internação, possui o direito de ser acompanhado por seus pais ou responsável legal em audiências judiciais.",
+    "ans": "Certo",
+    "exp": "O direito à assistência e o devido processo legal, incluindo a presença de responsáveis e advogados em audiências, são garantidos pela Doutrina da Proteção Integral."
+  },
+  {
+    "n": 153,
+    "q": "A Lei Federal nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 154,
+    "q": "A Medida Socioeducativa de Prestação de Serviços à Comunidade (PSC) deve ser cumprida em entidades assistenciais, hospitais, escolas ou outros programas comunitários, desde que sejam de interesse do adolescente.",
+    "ans": "Errado",
+    "exp": "A escolha do local deve ser compatível com a aptidão do adolescente e não necessariamente de seu \"interesse\", e deve ser definida pela Autoridade Judiciária , ouvidos a equipe técnica e o Ministério Público."
+  },
+  {
+    "n": 155,
+    "q": "O Diagnóstico Polidimensional tem como foco a análise do ato infracional cometido, sendo secundário o levantamento da situação escolar e familiar do adolescente.",
+    "ans": "Errado",
+    "exp": "O foco é a análise integral do adolescente (social, familiar, de saúde, escolar), e não apenas do ato infracional, para a construção de um PIA personalizado."
+  },
+  {
+    "n": 156,
+    "q": "O conceito de responsabilização ativa , promovido pela Justiça Restaurativa, implica que o adolescente deve ser protagonista na reparação do dano e na busca por soluções.",
+    "ans": "Certo",
+    "exp": "A responsabilização ativa é a essência da JR, que move o adolescente de uma postura passiva de punido para uma postura ativa de reparador."
+  },
+  {
+    "n": 157,
+    "q": "A Lei Estadual nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 158,
+    "q": "O Código de Menores (1979) tratava a criança e o adolescente como \"menores\", sujeitos a uma intervenção que possuía forte cunho assistencialista, sem base em garantias jurídicas.",
+    "ans": "Certo",
+    "exp": "O assistencialismo e a ausência de garantias jurídicas plenas são características centrais da Doutrina da Situação Irregular."
+  },
+  {
+    "n": 159,
+    "q": "A Medida de Semiliberdade pressupõe a obrigatoriedade da frequência escolar e a possibilidade de trabalho externo, sendo uma transição para o meio aberto.",
+    "ans": "Certo",
+    "exp": "A Semiliberdade visa a reinserção social gradual, exigindo a escolarização e o trabalho como eixos de reintegração."
+  },
+  {
+    "n": 160,
+    "q": "O Plano Individual de Atendimento (PIA) é um documento construído pela equipe técnica, mas deve ser homologado pelo Juiz da Execução.",
+    "ans": "Certo",
+    "exp": "A participação do adolescente e da família na construção e a homologação judicial são necessárias para conferir validade e força executória ao PIA."
+  },
+  {
+    "n": 161,
+    "q": "O SINASE veda a aplicação de qualquer sanção disciplinar ao adolescente em cumprimento de MSE, devido ao caráter pedagógico da medida.",
+    "ans": "Errado",
+    "exp": "O SINASE prevê a aplicação de sanções disciplinares por descumprimento de regras internas, desde que respeitados o devido processo legal interno e a proibição de castigos físicos ou tratamento degradante."
+  },
+  {
+    "n": 162,
+    "q": "O princípio da excepcionalidade da internação estabelece que a medida deve ser aplicada somente quando esgotadas todas as outras possibilidades de intervenção.",
+    "ans": "Certo",
+    "exp": "A excepcionalidade é o princípio que reserva a internação para casos de extrema gravidade ou reiteração, priorizando as medidas menos restritivas."
+  },
+  {
+    "n": 163,
+    "q": "A Medida de Advertência pode ser aplicada em qualquer fase do processo socioeducativo, inclusive após a internação, como forma de repreensão por falta grave.",
+    "ans": "Errado",
+    "exp": "A Advertência é aplicada apenas pelo Juiz da Infância e Juventude como uma das MSEs iniciais. Sanções disciplinares internas não são consideradas Medida Socioeducativa de Advertência."
+  },
+  {
+    "n": 164,
+    "q": "O Módulo 01 destaca que a criação da SEAS em 2016 está em consonância com o princípio da descentralização político-administrativa do atendimento.",
+    "ans": "Certo",
+    "exp": "A SEAS, como autarquia estadual, concentra a gestão no nível estadual, refletindo a distribuição de responsabilidades prevista no SINASE (Estado: MSE restritivas/privativas; Municípios: MSE de meio aberto)."
+  },
+  {
+    "n": 165,
+    "q": "A finalidade da Liberdade Assistida (LA) é o acompanhamento, auxílio e orientação do adolescente, priorizando a sua matrícula e frequência à escola.",
+    "ans": "Certo",
+    "exp": "O objetivo da LA é a assistência e o apoio, sendo a garantia da escolarização um foco primordial."
+  },
+  {
+    "n": 166,
+    "q": "O ECA foi diretamente influenciado pela Declaração Universal dos Direitos Humanos e pela Convenção da ONU sobre os Direitos da Criança.",
+    "ans": "Certo",
+    "exp": "Estas convenções e declarações internacionais são o fundamento da Doutrina da Proteção Integral e do ECA."
+  },
+  {
+    "n": 167,
+    "q": "O relatório de Desenvolvimento do PIA deve ser encaminhado ao Poder Judiciário, no mínimo, a cada 6 meses, para subsidiar a reavaliação da medida.",
+    "ans": "Certo",
+    "exp": "A periodicidade semestral é obrigatória, garantindo que o juiz tenha informações atualizadas para decidir sobre a continuidade, progressão ou extinção da MSE."
+  },
+  {
+    "n": 168,
+    "q": "A Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 169,
+    "q": "O princípio da responsabilização no SINASE não implica a punição, mas sim o reconhecimento das consequências do ato e a adesão do jovem a um novo projeto de vida.",
+    "ans": "Certo",
+    "exp": "A responsabilização é pedagógica e foca na autonomia e na mudança de comportamento, e não na retribuição punitiva."
+  },
+  {
+    "n": 170,
+    "q": "A Medida Socioeducativa de Internação só pode ser aplicada nos casos em que houver laudo técnico da equipe multidisciplinar que ateste a periculosidade do adolescente.",
+    "ans": "Errado",
+    "exp": "A aplicação da Internação é baseada em três hipóteses legais (violência/grave ameaça; reiteração grave; descumprimento de LA/PSC), e não na periculosidade (conceito do Código de Menores)."
+  },
+  {
+    "n": 171,
+    "q": "A transição dos Códigos de Menores para o ECA resultou na desjudicialização completa da questão da infância e juventude em conflito com a lei.",
+    "ans": "Errado",
+    "exp": "Houve uma redefinição do papel judicial (passando a ser garantidor de direitos e aplicador de MSE), mas não a desjudicialização completa, pois o Judiciário continua essencial no sistema."
+  },
+  {
+    "n": 172,
+    "q": "A Doutrina da Proteção Integral considera o adolescente como um sujeito em peculiar condição de desenvolvimento, exigindo um tratamento diferenciado e especializado.",
+    "ans": "Certo",
+    "exp": "A peculiar condição de desenvolvimento é o fundamento legal para o atendimento especializado e para a prioridade absoluta."
+  },
+  {
+    "n": 173,
+    "q": "A intersetorialidade, conforme o Módulo, é crucial para evitar a chamada \"revitimização\" do adolescente, que ocorre quando ele é atendido de forma fragmentada.",
+    "ans": "Certo",
+    "exp": "O atendimento fragmentado (apenas em um setor, como segurança) falha em abordar as múltiplas vulnerabilidades do jovem, podendo levar à revitimização."
+  },
+  {
+    "n": 174,
+    "q": "O uso de métodos de Justiça Restaurativa, como a mediação, deve ser incluído no Projeto Político-Pedagógico (PPP) das unidades da SEAS.",
+    "ans": "Certo",
+    "exp": "A inclusão no PPP é a formalização da prática restaurativa como diretriz pedagógica da unidade."
+  },
+  {
+    "n": 175,
+    "q": "A Medida Socioeducativa de Semiliberdade não pode ser aplicada por um período superior a três anos, assim como a internação.",
+    "ans": "Certo",
+    "exp": "A Semiliberdade, por ser uma medida restritiva, também tem o limite máximo de 3 anos de duração, e a liberação é compulsória aos 21 anos."
+  },
+  {
+    "n": 176,
+    "q": "O Plano Individual de Atendimento (PIA) é um instrumento de gestão técnica, e sua não assinatura pelo adolescente e pela família não invalida sua execução, desde que aprovado pelo juiz.",
+    "ans": "Errado",
+    "exp": "O PIA deve ser construído em conjunto, e a assinatura do adolescente e dos responsáveis é um elemento de corresponsabilização e legitimidade do plano."
+  },
+  {
+    "n": 177,
+    "q": "A Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 178,
+    "q": "A Medida de Liberdade Assistida (LA) é de competência exclusiva dos municípios para execução, sendo o Estado (SEAS) o responsável apenas pela coordenação geral da política.",
+    "ans": "Errado",
+    "exp": "A execução da LA é de responsabilidade prioritária dos municípios em regime de colaboração com o Estado (SEAS), que coordena o sistema. Não é uma responsabilidade \"exclusiva\" municipal."
+  },
+  {
+    "n": 179,
+    "q": "O princípio da intervenção mínima no SINASE sugere que a aplicação de medidas socioeducativas deve ser evitada ao máximo, priorizando ações de proteção e prevenção.",
+    "ans": "Certo",
+    "exp": "A intervenção mínima significa que o sistema deve ser acionado apenas quando necessário, preferindo-se ações de apoio e medidas menos restritivas."
+  },
+  {
+    "n": 180,
+    "q": "No Ceará, o atendimento socioeducativo deve ser feito em unidades que busquem a proximidade com o meio social e familiar do adolescente, conforme diretrizes do SINASE.",
+    "ans": "Certo",
+    "exp": "A proximidade é crucial para facilitar a convivência familiar e comunitária, que é um dos eixos do SINASE."
+  },
+  {
+    "n": 181,
+    "q": "A reiteração no cometimento de atos infracionais de natureza leve (sem violência ou grave ameaça) não autoriza a aplicação da medida de internação.",
+    "ans": "Errado",
+    "exp": "A internação é autorizada em caso de reiteração no cometimento de outras infrações graves , mesmo que não tenham sido com violência ou grave ameaça."
+  },
+  {
+    "n": 182,
+    "q": "O Módulo 01 indica que o Conselho Estadual dos Direitos da Criança e do Adolescente (CEDCA) é um órgão de gestão direta da SEAS.",
+    "ans": "Errado",
+    "exp": "O CEDCA é um órgão de controle social e deliberação de políticas , e não de gestão direta (execução) da SEAS."
+  },
+  {
+    "n": 183,
+    "q": "O Diagnóstico Polidimensional deve ser um documento sigiloso , não podendo ser compartilhado com os orientadores ou agentes socioeducativos que atuam diretamente com o adolescente.",
+    "ans": "Errado",
+    "exp": "O D. Polidimensional subsidia o PIA e deve ser de conhecimento da equipe técnica e operacional (orientadores, agentes), respeitando-se o sigilo legal perante terceiros."
+  },
+  {
+    "n": 184,
+    "q": "O objetivo principal da política socioeducativa é garantir que o adolescente não cometa mais atos infracionais, priorizando a segurança pública.",
+    "ans": "Errado",
+    "exp": "O objetivo principal é a reinserção social e o desenvolvimento do adolescente por meio da responsabilização pedagógica e da garantia de direitos . A segurança é uma consequência, não o fim."
+  },
+  {
+    "n": 185,
+    "q": "A Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 186,
+    "q": "A Medida de Prestação de Serviços à Comunidade (PSC) consiste em tarefas gratuitas e de interesse geral, com jornada máxima de 8 horas por semana.",
+    "ans": "Certo",
+    "exp": "Esta é a definição e o limite de jornada da PSC, conforme o ECA."
+  },
+  {
+    "n": 187,
+    "q": "A Doutrina da Situação Irregular não fazia distinção clara entre criança e adolescente, tratando-os sob a figura genérica de \"menor\".",
+    "ans": "Certo",
+    "exp": "A Doutrina anterior ao ECA utilizava o termo \"menor\" de forma ampla, sem a distinção etária para fins de aplicação de medidas."
+  },
+  {
+    "n": 188,
+    "q": "O Módulo 01 reforça que o sucesso do sistema socioeducativo depende da qualidade do atendimento e da observância dos princípios de direitos humanos.",
+    "ans": "Certo",
+    "exp": "A qualidade (especialização, intersetorialidade, direitos humanos) é o fator determinante para a efetividade do processo socioeducativo."
+  },
+  {
+    "n": 189,
+    "q": "A medida de internação pode ser aplicada quando houver descumprimento reiterado e injustificado da Medida de Advertência.",
+    "ans": "Errado",
+    "exp": "O descumprimento injustificado que pode levar à internação é o da Liberdade Assistida (LA) ou da Prestação de Serviços à Comunidade (PSC) ."
+  },
+  {
+    "n": 190,
+    "q": "O princípio da brevidade da MSE é aplicado apenas à internação, não havendo exigência de reavaliação periódica das medidas de semiliberdade, LA ou PSC.",
+    "ans": "Errado",
+    "exp": "Embora a brevidade seja mais enfatizada na internação, todas as medidas socioeducativas devem ser reavaliadas periodicamente e extintas no menor tempo possível."
+  },
+  {
+    "n": 191,
+    "q": "A Justiça Restaurativa, ao focar no diálogo e na reparação, substitui a necessidade da intervenção do Ministério Público e do Poder Judiciário.",
+    "ans": "Errado",
+    "exp": "A JR é um método complementar de resolução de conflitos e responsabilização, e não substitui a atuação do Sistema de Justiça na aplicação e execução da MSE."
+  },
+  {
+    "n": 192,
+    "q": "A Superintendência do Sistema Estadual de Atendimento Socioeducativo (SEAS) é o órgão responsável pela formulação e coordenação da política socioeducativa no Ceará.",
+    "ans": "Certo",
+    "exp": "A Lei nº"
+  },
+  {
+    "n": 193,
+    "q": "O Plano Individual de Atendimento (PIA) deve ser elaborado com base no Diagnóstico Polidimensional, devendo refletir as necessidades e o projeto de vida do adolescente.",
+    "ans": "Certo",
+    "exp": "O PIA é a concretização do Diagnóstico, transformando as informações levantadas em metas e ações para o desenvolvimento do jovem."
+  },
+  {
+    "n": 194,
+    "q": "As medidas socioeducativas são aplicáveis a adolescentes que tenham cometido ato infracional, definidos como conduta análoga a crime ou contravenção penal.",
+    "ans": "Certo",
+    "exp": "O ECA define ato infracional como a conduta descrita como crime ou contravenção penal na legislação penal."
+  },
+  {
+    "n": 195,
+    "q": "A garantia do direito à convivência familiar e comunitária implica que a SEAS deve promover visitas e saídas periódicas do adolescente interno para seu convívio familiar.",
+    "ans": "Certo",
+    "exp": "A manutenção dos vínculos familiares é uma prioridade, e o sistema deve promover meios (visitas, saídas autorizadas) para isso."
+  },
+  {
+    "n": 196,
+    "q": "A Lei nº",
+    "ans": "",
+    "exp": ""
+  },
+  {
+    "n": 197,
+    "q": "A Medida de Semiliberdade tem como objetivo a desvinculação total do adolescente da unidade durante o dia, permitindo sua reinserção imediata no mercado de trabalho.",
+    "ans": "Errado",
+    "exp": "A Semiliberdade exige a permanência noturna na unidade e a participação em atividades externas autorizadas . Não há desvinculação total e a reinserção é gradual."
+  },
+  {
+    "n": 198,
+    "q": "A Doutrina da Proteção Integral, introduzida pelo ECA, rompeu com a tutela estatal do \"menor\" para reconhecer sua condição de sujeito com direitos.",
+    "ans": "Certo",
+    "exp": "Esta é a essência da mudança de paradigma, passando da tutela (objeto) para o reconhecimento da cidadania (sujeito)."
+  },
+  {
+    "n": 199,
+    "q": "O princípio da legalidade no SINASE proíbe a aplicação de medidas socioeducativas não previstas expressamente no Estatuto da Criança e do Adolescente.",
+    "ans": "Certo",
+    "exp": "O princípio da legalidade assegura que a intervenção estatal seja limitada estritamente ao que a lei determina."
+  },
+  {
+    "n": 200,
+    "q": "A Medida Socioeducativa de Internação só pode ser aplicada ao adolescente que cometer ato infracional mediante violência ou grave ameaça a pessoa.",
+    "ans": "Errado",
+    "exp": "A Internação também pode ser aplicada em casos de reiteração em infrações graves ou descumprimento injustificado de LA/PSC, além da violência/grave ameaça."
+  },
+  {
+    "n": 201,
+    "q": "A principal distinção entre o Socioeducador e o Educador Social reside no fato de que o Socioeducador atua em um contexto mais específico, voltado à reabilitação de adolescentes que passaram pelo sistema de justiça juvenil.",
+    "ans": "Certo",
+    "exp": "O texto define claramente que, enquanto o Educador Social tem um campo de atuação mais amplo e preventivo (ONGs, comunidade), o Socioeducador trabalha especificamente na execução das Medidas Socioeducativas (MSE) , focado na reintegração de jovens em conflito com a lei."
+  },
+  {
+    "n": 202,
+    "q": "O Educador Social atua prioritariamente em unidades de internação ou semiliberdade, seguindo as diretrizes do Estatuto da Criança e do Adolescente (ECA) para a execução das medidas socioeducativas.",
+    "ans": "Errado",
+    "exp": "O profissional que atua prioritariamente em unidades de internação ou semiliberdade, executando as MSEs do ECA, é o Socioeducador . O Educador Social atua em contextos mais amplos de educação não formal , como ONGs e projetos comunitários."
+  },
+  {
+    "n": 203,
+    "q": "Ambos os papéis, Socioeducador e Educador Social, utilizam metodologias da educação não formal, mas o Educador Social tem um campo de atuação mais amplo e preventivo, enquanto o Socioeducador lida com a reabilitação.",
+    "ans": "Certo",
+    "exp": "O texto afirma que ambos têm relação com a educação não formal. A diferença está no foco: prevenção/inclusão ampla (Educador Social) versus reabilitação/ressocialização específica no sistema de justiça juvenil (Socioeducador)."
+  },
+  {
+    "n": 204,
+    "q": "O Educador Social desenvolve atividades culturais, recreativas e educativas, podendo atuar com crianças, adolescentes, adultos e idosos, o que indica que seu foco não é restrito a uma faixa etária ou contexto legal específico.",
+    "ans": "Certo",
+    "exp": "O Educador Social tem um campo de atuação diversificado e atende a diversas faixas etárias, em contraposição ao Socioeducador, cujo foco é o adolescente em conflito com a lei (sujeito à MSE)."
+  },
+  {
+    "n": 205,
+    "q": "A atuação do Socioeducador é exclusivamente pedagógica, sendo vedada a inclusão de ações disciplinares ou de segurança em suas diretrizes de trabalho.",
+    "ans": "Errado",
+    "exp": "O trabalho do Socioeducador busca a reintegração por meio de ações pedagógicas, disciplinares e de ressocialização . A disciplina, dentro dos parâmetros legais e dos Direitos Humanos, é inerente ao ambiente das unidades e à execução da medida."
+  },
+  {
+    "n": 206,
+    "q": "Segundo a Pedagogia da Presença (Skliar), a presença do profissional se resume à ocupação do mesmo espaço físico que o adolescente, garantindo a vigilância e o controle.",
+    "ans": "Errado",
+    "exp": "O texto afirma que a presença não é apenas física , mas implica atenção, escuta, reconhecimento e disponibilidade genuína . O foco é o acolhimento ético e não o controle ou a vigilância."
+  },
+  {
+    "n": 207,
+    "q": "No contexto da socioeducação, a Pedagogia da Presença assume uma postura de acolhimento ético , valorizando a singularidade do adolescente e criando condições para a escuta ativa.",
+    "ans": "Certo",
+    "exp": "A Pedagogia da Presença é definida como uma postura de acolhimento ético e não de controle , sendo a escuta, o reconhecimento e a valorização da singularidade pilares dessa abordagem."
+  },
+  {
+    "n": 208,
+    "q": "A construção de vínculo , elemento central para a eficácia das medidas socioeducativas, é o principal produto pedagógico que a presença genuína do educador busca produzir.",
+    "ans": "Certo",
+    "exp": "A citação em destaque afirma: \"A presença torna-se, portanto, um instrumento pedagógico capaz de produzir vínculo — elemento central para a eficácia de qualquer medida socioeducativa.\""
+  },
+  {
+    "n": 209,
+    "q": "A abordagem punitiva imediata é a resposta proposta pela Pedagogia da Presença quando um adolescente se recusa a participar de atividades, pois visa reforçar o limite e a autoridade institucional.",
+    "ans": "Errado",
+    "exp": "O texto usa o exemplo da recusa em participar para demonstrar o contrário: a Pedagogia da Presença propõe uma abordagem que busca compreender os motivos da recusa e envolver o adolescente na construção de alternativas, em vez de recorrer à punição."
+  },
+  {
+    "n": 210,
+    "q": "A Empatia e a escuta qualificada são competências fundamentais do socioeducador, exigindo a capacidade de compreender as experiências juvenis sem julgamentos prévios .",
+    "ans": "Certo",
+    "exp": "A Empatia e escuta qualificada são listadas como competências cruciais no texto, sendo a ausência de julgamentos prévios uma condição essencial para a autenticidade da escuta."
+  },
+  {
+    "n": 211,
+    "q": "A Pedagogia da Presença desloca o foco do processo educativo da transmissão de conteúdos para a relação humana como núcleo central.",
+    "ans": "Certo",
+    "exp": "O texto afirma explicitamente que a abordagem \"desloca o foco da transmissão de conteúdos para a relação humana como núcleo do processo educativo \"."
+  },
+  {
+    "n": 212,
+    "q": "A Coexistência Pedagógica , princípio da Pedagogia da Presença, estabelece que o educador deve se posicionar como o detentor do saber e guia do processo de ressocialização do adolescente.",
+    "ans": "Errado",
+    "exp": "A Coexistência Pedagógica propõe que o educador não se posicione como detentor do saber , mas como alguém que caminha junto , aprendendo também na relação com o educando."
+  },
+  {
+    "n": 213,
+    "q": "A Reflexividade e a autocrítica são competências essenciais para o socioeducador, pois exigem a consciência sobre os próprios limites e sobre os possíveis efeitos das práticas institucionais no cotidiano.",
+    "ans": "Certo",
+    "exp": "A Reflexividade e autocrítica são listadas como competências que envolvem a consciência dos próprios limites e o reconhecimento do impacto das práticas institucionais no adolescente."
+  },
+  {
+    "n": 214,
+    "q": "Se a ação educativa se torna burocrática, distante ou autoritária , isso indica, segundo a Pedagogia da Presença, que o vínculo entre educador e adolescente não foi devidamente estabelecido.",
+    "ans": "Certo",
+    "exp": "O texto correlaciona a ausência de vínculo com o risco de a ação educativa se tornar \"burocrática, distante ou, no limite, autoritária\", reforçando que o vínculo é o instrumento pedagógico central ."
+  },
+  {
+    "n": 215,
+    "q": "A Pedagogia da Presença, por enfatizar a Coexistência e a Escuta , restringe-se ao trabalho em oficinas e conversas informais, sendo inadequada para situações limite que exijam intervenção disciplinar.",
+    "ans": "Errado",
+    "exp": "O texto indica que as competências são desenvolvidas em \"situações limite que exigem do educador uma postura humanizada e formativa \", ou seja, a abordagem é necessária também nesses momentos críticos, e não apenas em atividades amenas."
+  }
+]
+;
+
+let idx = 0;
+let correctCount = 0;
+
+function render() {
+  const c = questions[idx];
+  if(!c) {
+    document.getElementById('container').innerHTML = `<h2>Fim do quiz</h2><p>Acertos: ${correctCount} / ${questions.length} (${Math.round(100*correctCount/questions.length)}%)</p><button onclick="restart()">Reiniciar</button>`;
+    return;
+  }
+  document.getElementById('container').innerHTML = `
+    <div>
+      <h3>Questão ${c.n}</h3>
+      <p>${c.q}</p>
+      <div class="controls">
+        <button class="btn" onclick="answer('Certo')">Certo</button>
+        <button class="btn" onclick="answer('Errado')">Errado</button>
+      </div>
+      <div id="feedback"></div>
+      <div class="nav">
+        <button class="btn" onclick="prev()">Anterior</button>
+        <button class="btn" onclick="next()">Próxima</button>
+        <button class="btn" onclick="showAll()">Revisar todas explicações</button>
+      </div>
+    </div>
+  `;
+}
+
+function answer(resp) {
+  const c = questions[idx];
+  const ok = resp === c.ans;
+  if(ok) correctCount++;
+  document.getElementById('feedback').innerHTML = `
+    <p class="${ok ? 'correct' : 'wrong'}">${ok ? '✔️ Correto' : '❌ Errado'}</p>
+    <div class="explanation"><strong>Explicação:</strong><br>${c.exp || 'Sem explicação disponível.'}</div>
+  `;
+}
+
+function next() {
+  if (idx < questions.length-1) idx++;
+  render();
+}
+
+function prev() {
+  if (idx > 0) idx--;
+  render();
+}
+
+function restart() {
+  idx = 0; correctCount = 0; render();
+}
+
+function showAll() {
+  let html = '<h2>Revisão — Explicações</h2>';
+  questions.forEach(q=>{
+    html += `<div style="margin-bottom:12px"><h4>Q${q.n}</h4><p>${q.q}</p><div class="explanation"><strong>Resposta:</strong> ${q.ans}<br><strong>Explicação:</strong> ${q.exp || ''}</div></div>`;
+  });
+  document.getElementById('container').innerHTML = html + '<button class="btn" onclick="restart()">Voltar ao início</button>';
+}
+
+render();
+</script>
+</body>
+</html>
